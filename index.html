@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Jam Restro & Cafe Bar | Premium Dining Cafe in Moradabad</title>
+    <meta name="description" content="Experience the finest luxury dining, rooftop views, and premium coffee at Traffic Jam Restro & Cafe Bar, Moradabad. Book your table for dates, birthdays, and family dining.">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Schema.org Restaurant JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Traffic Jam Restro & Cafe Bar",
+      "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "HC-54, Behind Flavours Restaurant, Ram Ganga Vihar Phase 2",
+        "addressLocality": "Moradabad",
+        "addressRegion": "Uttar Pradesh",
+        "postalCode": "244105",
+        "addressCountry": "IN"
+      },
+      "telephone": "+918130123119",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "11:00",
+        "closes": "23:30"
+      },
+      "servesCuisine": ["North Indian", "Chinese", "Continental", "Fast Food"],
+      "priceRange": "$$$"
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #c5a880;
+            --primary-dark: #a3875f;
+            --bg-dark: #0a0b0d;
+            --bg-card: #121418;
+            --text-light: #f5f5f7;
+            --text-muted: #9e9ea7;
+            --glass: rgba(18, 20, 24, 0.7);
+            --glass-border: rgba(197, 168, 128, 0.15);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .light-mode {
+            --primary: #b08d5c;
+            --primary-dark: #8c6a3e;
+            --bg-dark: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-light: #1a1a1a;
+            --text-muted: #62626a;
+            --glass: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(176, 141, 92, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, .font-luxury {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* --- Loading Screen --- */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #0a0b0d;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid transparent;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(300deg); } }
+
+        /* --- Utility Classes / Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .section-padding {
+            padding: 100px 0;
+        }
+        .text-center { text-align: center; }
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: var(--primary);
+        }
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 60px;
+            font-size: 1.1rem;
+        }
+
+        /* --- Glassmorphism Cards --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 30px;
+            transition: var(--transition);
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(197,168,128,0.1);
+        }
+
+        /* --- Buttons --- */
+        .btn-premium {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff !important;
+            border: none;
+            padding: 14px 32px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(197, 168, 128, 0.2);
+        }
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(197, 168, 128, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text-light) !important;
+            border: 1px solid var(--primary);
+            padding: 13px 31px;
+            font-size: 0.95rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff !important;
+        }
+
+        /* --- Header & Navbar --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 11, 13, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+        header.scrolled {
+            padding: 10px 0;
+            background: var(--bg-dark);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .theme-toggle, .menu-toggle {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .menu-toggle { display: none; }
+
+        /* --- App Pages (Dynamic Rendering) --- */
+        .app-page {
+            display: none;
+            min-height: 80vh;
+            padding-top: 100px;
+        }
+        .app-page.active-page {
+            display: block;
+            animation: fadeIn 0.6s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            padding-top: 0;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* --- About Section --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-img-wrapper {
+            position: relative;
+        }
+        .about-img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .about-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        /* --- Stats/Counters --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Facilities --- */
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .facility-card {
+            text-align: center;
+            padding: 40px 30px;
+        }
+        .facility-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* --- Chef Section --- */
+        .chef-section {
+            background: rgba(197, 168, 128, 0.03);
+            border-radius: 30px;
+            padding: 60px;
+            margin-top: 80px;
+        }
+
+        /* --- Menu Page Styles --- */
+        .menu-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+        .search-bar-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+        .search-bar-wrapper input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            color: var(--text-light);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+        .search-bar-wrapper input:focus {
+            border-color: var(--primary);
+        }
+        .search-bar-wrapper i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        .menu-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .filter-btn {
+            background: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid var(--glass-border);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        .menu-item-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            background: var(--bg-card);
+            border-left: 3px solid var(--primary);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        .menu-item-card:hover {
+            transform: scale(1.02);
+        }
+        .menu-item-info h4 {
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+        .menu-item-info span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .fav-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.2s;
+        }
+        .fav-btn.active {
+            color: #e74c3c;
+        }
+
+        /* --- Gallery Section (Masonry) --- */
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .gallery-grid {
+            columns: 4 250px;
+            column-gap: 20px;
+        }
+        .gallery-item {
+            margin-bottom: 20px;
+            break-inside: avoid;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: #fff;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* --- Reviews & Statistics --- */
+        .review-stats-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 50px;
+            align-items: center;
+        }
+        .rating-summary {
+            text-align: center;
+            padding: 30px;
+            background: var(--bg-card);
+            border-radius: 16px;
+        }
+        .big-rating {
+            font-size: 4rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .stat-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .bar-bg {
+            flex: 1;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 1s ease;
+        }
+        .reviews-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        .review-form-wrapper {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            color: var(--text-light);
+            outline: none;
+        }
+        .form-control:focus { border-color: var(--primary); }
+        .stars-input {
+            display: flex;
+            gap: 8px;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        .stars-input i.active { color: #f1c40f; }
+        .review-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .review-user h5 { font-size: 1.1rem; margin-bottom: 2px; }
+        .review-user span { font-size: 0.8rem; color: var(--text-muted); }
+        .stars-display { color: #f1c40f; font-size: 0.9rem; }
+        .review-body { line-height: 1.6; color: var(--text-light); }
+        .load-more-container { text-align: center; margin-top: 30px; }
+
+        /* --- Reservation Page --- */
+        .reserve-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* --- Contact Page --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .info-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .info-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 4px;
+        }
+        .info-item h5 { font-size: 1.1rem; margin-bottom: 5px; }
+        .info-item p { color: var(--text-muted); }
+        .map-container {
+            border-radius: 16px;
+            overflow: hidden;
+            height: 300px;
+            margin-top: 30px;
+        }
+
+        /* --- FAQs --- */
+        .faq-section { max-width: 800px; margin: 80px auto 0; }
+        .faq-item {
+            background: var(--bg-card);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #060708;
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 100px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        .footer-logo h3 { color: var(--primary); margin-bottom: 15px; }
+        .footer-logo p { color: var(--text-muted); line-height: 1.6; }
+        .footer-links h4 { margin-bottom: 20px; font-size: 1.1rem; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--primary); }
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: #121418;
+            color: #fff;
+        }
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .social-icons a:hover { background: var(--primary); color: #fff; }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- Quick Actions Floating Container --- */
+        .floating-actions {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+        }
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff !important;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: var(--transition);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .float-btn:hover { transform: scale(1.1); }
+        .btn-whatsapp { background: #25d366; }
+        .btn-call { background: #3498db; }
+        .btn-totop { background: var(--primary); display: none; }
+
+        /* --- Popups & Status Widget --- */
+        .popup-notification {
+            position: fixed;
+            top: 30px;
+            right: -400px;
+            background: var(--bg-card);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 10000;
+            transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 350px;
+        }
+        .popup-notification.show { right: 30px; }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            margin-bottom: 15px;
+        }
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 992px) {
+            .about-grid, .contact-grid, .reviews-layout { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .facilities-grid { grid-template-columns: 1fr 1fr; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.8rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--bg-dark);
+                flex-direction: column;
+                padding: 40px;
+                transition: var(--transition);
+                align-items: flex-start;
+            }
+            .nav-links.mobile-active { left: 0; }
+            .menu-toggle { display: block; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+            .footer-grid, .facilities-grid { grid-template-columns: 1fr; }
+            .review-stats-container { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header id="main-header">
+        <div class="container nav-container">
+            <a href="#" class="logo" onclick="navigateTo('home')">
+                <i class="fa-solid to-primary fa-utensils"></i> Traffic Jam
+            </a>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a onclick="navigateTo('home')" class="nav-item active" id="nav-home">Home</a></li>
+                    <li><a onclick="navigateTo('gallery')" class="nav-item" id="nav-gallery">Gallery</a></li>
+                    <li><a onclick="navigateTo('menu')" class="nav-item" id="nav-menu">Menu</a></li>
+                    <li><a onclick="navigateTo('reviews')" class="nav-item" id="nav-reviews">Reviews</a></li>
+                    <li><a onclick="navigateTo('reserve')" class="nav-item" id="nav-reserve">Reserve Table</a></li>
+                    <li><a onclick="navigateTo('contact')" class="nav-item" id="nav-contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon" id="theme-icon"></i>
+                </button>
+                <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu">
+                    <i class="fa-solid fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- POPUP NOTIFICATION -->
+    <div class="popup-notification" id="popup-notif">
+        <h4 id="popup-title" style="margin-bottom: 5px;">Success</h4>
+        <p id="popup-msg" style="font-size: 0.9rem; color: var(--text-muted);"></p>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HOME PAGE -->
+    <!-- ========================================== -->
+    <main id="page-home" class="app-page active-page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content container">
+                <div class="status-badge" id="status-badge">
+                    <i class="fa-solid fa-circle"></i> <span id="status-text">Open Now</span> &bull; <span id="current-time-display">11:00 AM</span>
+                </div>
+                <h1>Traffic Jam <br><span style="color: var(--primary);">Restro & Cafe Bar</span></h1>
+                <p>Moradabad's finest culinary sensory hotspot. Where luxury rooftop ambience marries exquisite multi-cuisine perfection.</p>
+                <div class="hero-btns">
+                    <button class="btn-premium" onclick="navigateTo('reserve')">Reserve Table <i class="fa-solid fa-arrow-right"></i></button>
+                    <button class="btn-outline" onclick="navigateTo('menu')">Explore Menu</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section & Stats -->
+        <section class="container section-padding">
+            <div class="about-grid">
+                <div class="about-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Exquisite culinary plating" class="about-img">
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title" style="display:block; text-align:left;">Our Story</h2>
+                    <h3>Uncompromising Culinary Mastery</h3>
+                    <p>Nestled beautifully behind Flavours Restaurant in Ram Ganga Vihar Phase 2, Traffic Jam Restro & Cafe Bar has re-engineered urban elite hospitality. Designed meticulously for connoisseurs who cherish opulent environments, premium presentation, and unparalleled service speeds.</p>
+                    <p>Our kitchen celebrates local freshness juxtaposed seamlessly with luxury global gastropub trends. From early noon boutique coffee extractions to high-vibe midnight rooftop dynamic events, we establish authentic culinary core connections.</p>
+                    <button class="btn-premium" onclick="navigateTo('contact')">Find Us Directly</button>
+                </div>
+            </div>
+
+            <!-- Dynamic Animated Statistics Counters -->
+            <div class="stats-grid">
+                <div class="stat-item glass-card">
+                    <div class="stat-number" id="stat-guests">0</div>
+                    <div class="stat-label">Happy Guests Yearly</div>
+                </div>
+                <div class="stat-item glass-card">
+                    <div class="stat-number" id="stat-dishes">0</div>
+                    <div class="stat-label">Premium Masterpieces</div>
+                </div>
+                <div class="stat-item glass-card">
+                    <div class="stat-number" id="stat-res">0</div>
+                    <div class="stat-label">Tables Reserved</div>
+                </div>
+                <div class="stat-item glass-card">
+                    <div class="stat-number" id="stat-rev">0</div>
+                    <div class="stat-label">5-Star Appraisals</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signature Premium Facilities & Experiences -->
+        <section class="section-padding" style="background: rgba(197, 168, 128, 0.02); border-radius: 40px 40px 0 0;">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-title">Exclusive Ambiences & Luxuries</h2>
+                    <p class="section-subtitle">Tailored spaces celebrating life's vibrant highlights and daily elegant repasts.</p>
+                </div>
+                <div class="facilities-grid">
+                    <div class="facility-card glass-card">
+                        <i class="fa-solid fa-cloud-moon"></i>
+                        <h4>Rooftop Escape</h4>
+                        <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.95rem;">Dine under open celestial vaults with breathtaking scenic horizons of Moradabad.</p>
+                    </div>
+                    <div class="facility-card glass-card">
+                        <i class="fa-solid fa-cake-candles"></i>
+                        <h4>Celebrations & Galas</h4>
+                        <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.95rem;">Bespoke floral & structural arrangements optimized beautifully for signature birthdays and family jubilees.</p>
+                    </div>
+                    <div class="facility-card glass-card">
+                        <i class="fa-solid fa-heart"></i>
+                        <h4>Romantic Alcoves</h4>
+                        <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.95rem;">Dimly lit luxury seating configs optimized perfectly for memorable anniversaries and elegant dates.</p>
+                    </div>
+                    <div class="facility-card glass-card">
+                        <i class="fa-solid fa-music"></i>
+                        <h4>Live Music Acoustics</h4>
+                        <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.95rem;">Soulful rhythm sessions and acoustics elevating dynamic nighttime cocktail lounges.</p>
+                    </div>
+                    <div class="facility-card glass-card">
+                        <i class="fa-solid fa-mug-hot"></i>
+                        <h4>Artisanal Extraction Cafe</h4>
+                        <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.95rem;">Precision-brewed dark single-origins and structural, delicate, rich velvety milk art creations.</p>
+                    </div>
+                    <div class="facility-card glass-card">
+                        <i class="fa-solid fa-bolt"></i>
+                        <h4>Expedited Signature Service</h4>
+                        <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.95rem;">Ultra-professional high-speed white-glove table assistance without compromising fresh artistry.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Executive Chef Featurette -->
+        <section class="container section-padding">
+            <div class="chef-section glass-card text-center">
+                <i class="fa-solid fa-award" style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;"></i>
+                <h3 style="font-size: 2rem; margin-bottom: 10px;">The Gastronomic Visionary</h3>
+                <p style="font-style: italic; color: var(--primary); margin-bottom: 20px;">Curated by Executive Chef Devendra Raj</p>
+                <p style="max-width: 800px; margin: 0 auto; color: var(--text-muted); line-height: 1.8;">"Food is structural narrative engineering. At Traffic Jam, we marry pure authentic traditional secrets from Oriental back-alleys with clean structural, modern European flavor plating strategies. No shortcutting, pure culinary passion."</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- GALLERY PAGE -->
+    <!-- ========================================== -->
+    <main id="page-gallery" class="app-page">
+        <div class="container section-padding">
+            <div class="text-center">
+                <h2 class="section-title">The Curated Media Log</h2>
+                <p class="section-subtitle">Visual snapshots capturing structural luxury interior details, dynamic rooftops, and stunning culinary plating.</p>
+            </div>
+
+            <!-- Dynamic Category Filter Tabs -->
+            <div class="gallery-filters">
+                <button class="filter-btn active" onclick="filterGallery('all')">All Dimensions</button>
+                <button class="filter-btn" onclick="filterGallery('food')">Gourmet Fare</button>
+                <button class="filter-btn" onclick="filterGallery('ambience')">Rooftop & Vibe</button>
+                <button class="filter-btn" onclick="filterGallery('cafe')">Boutique Brews</button>
+                <button class="filter-btn" onclick="filterGallery('events')">Social Galas</button>
+            </div>
+
+            <!-- Masonry Portfolio Layout -->
+            <div class="gallery-grid" id="gallery-grid-element">
+                <!-- Data populated dynamically via JS Array -->
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- MENU PAGE -->
+    <!-- ========================================== -->
+    <main id="page-menu" class="app-page">
+        <div class="container section-padding">
+            <div class="text-center">
+                <h2 class="section-title">The Gastronomic Compendium</h2>
+                <p class="section-subtitle">Handcrafted artisanal masterpieces. Curated fresh per order. Unpriced for unfiltered culinary exploration.</p>
+            </div>
+
+            <div class="menu-controls">
+                <div class="search-bar-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="menu-search-input" placeholder="Search specific dishes (e.g. Nachos, Laksha)..." onkeyup="handleMenuSearch()">
+                </div>
+                <div class="menu-filters" id="menu-categories-container">
+                    <!-- Categories injected automatically by JS -->
+                </div>
+            </div>
+
+            <div class="menu-grid" id="menu-items-grid">
+                <!-- Menu Card Nodes Rendered Dynamically From Structured Arrays -->
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- REVIEWS PAGE -->
+    <!-- ========================================== -->
+    <main id="page-reviews" class="app-page">
+        <div class="container section-padding">
+            <div class="text-center">
+                <h2 class="section-title">Verified Appraisals</h2>
+                <p class="section-subtitle">Unedited architectural critiques from our elegant, esteemed regional patrons.</p>
+            </div>
+
+            <!-- Review Stats Framework -->
+            <div class="review-stats-container glass-card">
+                <div class="rating-summary">
+                    <div class="big-rating" id="avg-rating-value">4.8</div>
+                    <div class="stars-display" style="font-size: 1.2rem; margin: 10px 0;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;" id="total-reviews-count-label">Based on 48 reviews</div>
+                </div>
+                <div class="stat-bars">
+                    <div class="bar-row">
+                        <span style="width: 50px;">5 Star</span>
+                        <div class="bar-bg"><div class="bar-fill" id="bar-5"></div></div>
+                    </div>
+                    <div class="bar-row">
+                        <span style="width: 50px;">4 Star</span>
+                        <div class="bar-bg"><div class="bar-fill" id="bar-4"></div></div>
+                    </div>
+                    <div class="bar-row">
+                        <span style="width: 50px;">3 Star</span>
+                        <div class="bar-bg"><div class="bar-fill" id="bar-3"></div></div>
+                    </div>
+                    <div class="bar-row">
+                        <span style="width: 50px;">2 Star</span>
+                        <div class="bar-bg"><div class="bar-fill" id="bar-2"></div></div>
+                    </div>
+                    <div class="bar-row">
+                        <span style="width: 50px;">1 Star</span>
+                        <div class="bar-bg"><div class="bar-fill" id="bar-1"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter and Sort Controls -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <span style="font-size:0.9rem; color:var(--text-muted);">Filter Stars:</span>
+                    <select id="review-star-filter" class="form-control" style="width:120px; padding:6px 12px;" onchange="renderReviews()">
+                        <option value="all">All Ratings</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <span style="font-size:0.9rem; color:var(--text-muted);">Sort By:</span>
+                    <select id="review-sort-order" class="form-control" style="width:150px; padding:6px 12px;" onchange="renderReviews()">
+                        <option value="newest">Newest First</option>
+                        <option value="highest">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Reviews Main Structural Layout Split -->
+            <div class="reviews-layout">
+                <div>
+                    <div id="reviews-feed-container">
+                        <!-- Custom & Automated Client Reviews Display Area -->
+                    </div>
+                    <div class="load-more-container" id="load-more-wrapper">
+                        <button class="btn-outline" onclick="loadMoreReviews()">Load Subsequent Reviews</button>
+                    </div>
+                </div>
+
+                <!-- Review Entry Node Submission Form -->
+                <div class="review-form-wrapper glass-card">
+                    <h3 style="margin-bottom: 20px; font-size: 1.4rem;">Submit Architectural Appraisal</h3>
+                    <form id="review-submission-form" onsubmit="handleReviewSubmit(event)">
+                        <div class="form-group">
+                            <label for="rev-name">Full Professional Name</label>
+                            <input type="text" id="rev-name" class="form-control" required placeholder="E.g. Shreyanshi Saxena">
+                        </div>
+                        <div class="form-group">
+                            <label for="rev-email">Email Address (Confidential)</label>
+                            <input type="email" id="rev-email" class="form-control" required placeholder="name@domain.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Assigned Rating</label>
+                            <div class="stars-input" id="stars-input-row">
+                                <i class="fa-solid fa-star active" data-value="1"></i>
+                                <i class="fa-solid fa-star active" data-value="2"></i>
+                                <i class="fa-solid fa-star active" data-value="3"></i>
+                                <i class="fa-solid fa-star active" data-value="4"></i>
+                                <i class="fa-solid fa-star active" data-value="5"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="rev-comment">Critical Review Narrative</label>
+                            <textarea id="rev-comment" class="form-control" rows="4" required placeholder="Share structural notes regarding rooftop view, speed of servers, or kitchen fidelity..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-premium" style="width: 100%; justify-content: center;">Publish Secure Review</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- RESERVE TABLE PAGE -->
+    <!-- ========================================== -->
+    <main id="page-reserve" class="app-page">
+        <div class="container section-padding">
+            <div class="reserve-container glass-card">
+                <div class="text-center" style="margin-bottom: 40px;">
+                    <h2 class="section-title">Corporate Vault Allocation</h2>
+                    <p style="color: var(--text-muted); margin-top: 10px;">Secure premium seating, rooftop alcoves, or specialized birthday halls instantly.</p>
+                </div>
+
+                <form id="reservation-system-form" onsubmit="handleReservationSubmit(event)">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="res-name">Full Primary Contact Name</label>
+                            <input type="text" id="res-name" class="form-control" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="res-phone">Mobile Phone Number</label>
+                            <input type="tel" id="res-phone" class="form-control" required placeholder="08130123119">
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="res-email">Email Authentication Address</label>
+                            <input type="email" id="res-email" class="form-control" required placeholder="johndoe@gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="res-guests">Accompanying Count of Guests</label>
+                            <input type="number" id="res-guests" class="form-control" required min="1" max="30" value="2">
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="res-date">Target Seating Date</label>
+                            <input type="date" id="res-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="res-time">Target Seating Hour</label>
+                            <input type="time" id="res-time" class="form-control" required min="11:00" max="23:30">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-request">Custom Specialized Structural Requests (Optional)</label>
+                        <textarea id="res-request" class="form-control" rows="3" placeholder="High-priority rooftop table alignment, customized floral birthday designs, specific allergen limits..."></textarea>
+                    </div>
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn-premium" style="padding: 16px 50px;">Verify & Lock Reservation Table</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- CONTACT PAGE -->
+    <!-- ========================================== -->
+    <main id="page-contact" class="app-page">
+        <div class="container section-padding">
+            <div class="contact-grid">
+                <div>
+                    <h2 class="section-title" style="display:block; text-align:left; margin-bottom:30px;">Corporate Coordinates</h2>
+                    
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h5>Physical Address</h5>
+                            <p>HC-54, Behind Flavours Restaurant, Ram Ganga Vihar Phase 2, Moradabad, Uttar Pradesh 244105</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h5>Direct Interactive Operations Hotlines</h5>
+                            <p>08130123119 &bull; +91 81301 23119</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <h5>Operational Daily Windows</h5>
+                            <p>11:00 AM &ndash; 11:30 PM (All 7 Days Open)</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 40px; display:flex; gap:15px;">
+                        <a href="tel:08130123119" class="btn-premium"><i class="fa-solid fa-phone"></i> Call Operations</a>
+                        <a href="https://maps.google.com" target="_blank" class="btn-outline"><i class="fa-solid fa-map-location-dot"></i> Open Google Maps</a>
+                    </div>
+
+                    <!-- Interactive Google Map Secure API Frame Wrapper -->
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.2127113171344!2d78.76100527632127!3d28.862217675543715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390afb00424560fb%3A0xe54e565985b9b775!2sRam%20Ganga%20Vihar%2C%20Moradabad%2C%20Uttar%20Pradesh%20244001!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+                <!-- Contact Message Form Structure -->
+                <div class="glass-card" style="height: fit-content;">
+                    <h3 style="margin-bottom: 25px; font-size: 1.5rem;">Transmit Cryptographic Message</h3>
+                    <form id="contact-communication-form" onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label for="con-name">Your Full Formal Name</label>
+                            <input type="text" id="con-name" class="form-control" required placeholder="E.g. Akash Sharma">
+                        </div>
+                        <div class="form-group">
+                            <label for="con-phone">Authenticated Contact Number</label>
+                            <input type="tel" id="con-phone" class="form-control" required placeholder="08130123119">
+                        </div>
+                        <div class="form-group">
+                            <label for="con-subject">Message Primary Subject</label>
+                            <input type="text" id="con-subject" class="form-control" required placeholder="E.g. Corporate Event Query / Catering Contract">
+                        </div>
+                        <div class="form-group">
+                            <label for="con-msg">Message Narrative Payload</label>
+                            <textarea id="con-msg" class="form-control" rows="5" required placeholder="Elaborate details extensively here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-premium" style="width:100%; justify-content:center;">Transmit Secure Data Packet</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Dynamic FAQs Expansion Elements -->
+            <div class="faq-section">
+                <div class="text-center" style="margin-bottom: 40px;">
+                    <h3 class="font-luxury" style="font-size: 1.8rem;">Frequently Answered Standards</h3>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Are premium parking arrays structurally supported? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">Yes, secure dedicated automotive vehicle parking coordinates are actively optimized on-premise right behind Flavours Restaurant.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Can large corporate rooftop events be customized? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">Absolutely. We offer premium reservation locking logic for custom floor configurations up to 150 elite nodes. Use the reservation matrix or phone lines directly.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Is purely authentic vegetarian food structurally sequestered? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">Yes, our North Indian and Oriental lines execute under strict kitchen sanitization arrays to preserve complete food fidelity.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- GLOBAL FOOTER -->
+    <!-- ========================================== -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-logo">
+                <h3>Traffic Jam</h3>
+                <p style="margin-bottom: 15px;">Luxury Gastropub, Cafe Lounge, and Open Horizon Rooftop Dining Hub located elegantly in the center of Moradabad's high cultural landscape.</p>
+                <p><i class="fa-solid fa-location-dot"></i> Ram Ganga Vihar Phase 2, Moradabad</p>
+                <p style="margin-top:5px;"><i class="fa-solid fa-phone"></i> 08130123119</p>
+            </div>
+            <div class="footer-links">
+                <h4>System Architecture</h4>
+                <ul>
+                    <li><a onclick="navigateTo('home')">Home Hub</a></li>
+                    <li><a onclick="navigateTo('gallery')">Media Portfolios</a></li>
+                    <li><a onclick="navigateTo('menu')">Artisanal Menu</a></li>
+                    <li><a onclick="navigateTo('reviews')">Appraisal Records</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Reservations</h4>
+                <ul>
+                    <li><a onclick="navigateTo('reserve')">Book Table Slot</a></li>
+                    <li><a onclick="navigateTo('contact')">Connect Hotline</a></li>
+                    <li><a href="tel:08130123119">Emergency Dining</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Newsletter Syndicate</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Subscribe for premium single-origin arrival notices and executive reservation passes.</p>
+                <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                    <input type="email" id="news-email" required placeholder="elite@domain.com">
+                    <button type="submit" class="btn-premium" style="padding:12px 20px;"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+                <div class="social-icons">
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Traffic Jam Restro & Cafe Bar. All Rights Preserved. Handcrafted with Premium Full-Stack Architectural Engineering.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Global Actions Matrix -->
+    <div class="floating-actions">
+        <a href="https://wa.me/918130123119" class="float-btn btn-whatsapp" target="_blank" aria-label="Chat via WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="tel:08130123119" class="float-btn btn-call" aria-label="Call Business Node"><i class="fa-solid fa-phone"></i></a>
+        <button class="float-btn btn-totop" id="btn-back-to-top" onclick="scrollToTop()" aria-label="Scroll Back To Peak"><i class="fa-solid fa-chevron-up"></i></button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT MASTER CORE APPLICATION ARCHITECTURE -->
+    <!-- ========================================== -->
+    <script>
+        // --- 1. PREMIUM DATA LAYER STORAGE ARRAYS ---
+        const MENU_DATA = [
+            { category: "European", name: "Chicken Finger in BBQ Sauce" },
+            { category: "European", name: "Chicken Nuggets with Tartar Sauce" },
+            { category: "European", name: "Joined Mushroom Caps" },
+            { category: "European", name: "Falafel with Hummus Pita" },
+            { category: "European", name: "Nachos Plain" },
+            { category: "European", name: "Nachos Cheese" },
+            { category: "European", name: "Krivi's Special Pizza" },
+            { category: "European", name: "Pizza Alle Verdure" },
+            { category: "European", name: "Tikka Town Pizza" },
+            { category: "European", name: "Penne Arrabiata" },
+            { category: "European", name: "Fusilli White Sauce Veg" },
+            { category: "European", name: "Fusilli White Sauce Chicken" },
+            { category: "European", name: "Spaghetti Aglio E Olio" },
+            { category: "European", name: "Chicken Breast with Black Pepper Sauce" },
+            { category: "European", name: "Khao Suey Veg" },
+            { category: "European", name: "Khao Suey Chicken" },
+            { category: "European", name: "Singapore Laksha Veg" },
+            { category: "European", name: "Singapore Laksha Chicken" },
+            { category: "European", name: "Chilly Paneer Burrito" },
+            { category: "European", name: "Chicken Power Sub" },
+            { category: "European", name: "Paneer Heaven Sub" },
+            { category: "European", name: "Cottage Cheese Fajita Sizzler" },
+            { category: "European", name: "Chicken Sizzler" },
+            
+            { category: "Oriental", name: "Manchurian Dry" },
+            { category: "Oriental", name: "Manchurian Gravy" },
+            { category: "Oriental", name: "Hot Chilly Paneer" },
+            { category: "Oriental", name: "Hot Chilly Chicken" },
+            { category: "Oriental", name: "Chicken Lollipop with Peri Peri" },
+            { category: "Oriental", name: "Chicken Lemon" },
+            { category: "Oriental", name: "Kung Pao Chicken Dry" },
+            { category: "Oriental", name: "Kung Pao Chicken Gravy" },
+            { category: "Oriental", name: "Chicken Black Pepper" },
+            { category: "Oriental", name: "Chicken 65" },
+            { category: "Oriental", name: "Lotus Stem Salt & Pepper" },
+            { category: "Oriental", name: "Mushroom Salt & Pepper" },
+            { category: "Oriental", name: "Veggie in Hot Garlic Sauce" },
+            { category: "Oriental", name: "Pan Fried Noodles Veg" },
+            { category: "Oriental", name: "Pan Fried Noodles Chicken" },
+            { category: "Oriental", name: "Basil Sauce Paneer" },
+            { category: "Oriental", name: "Basil Sauce Chicken" },
+            { category: "Oriental", name: "Schezwan Sauce Paneer" },
+            { category: "Oriental", name: "Schezwan Sauce Chicken" },
+            { category: "Oriental", name: "Thai Curry Red & Green Veg" },
+            { category: "Oriental", name: "Thai Curry Red & Green Chicken" },
+            { category: "Oriental", name: "Devil Chicken Sizzlers" },
+            
+            { category: "Rice & Noodles", name: "Hakka Noodles Veg" },
+            { category: "Rice & Noodles", name: "Hakka Noodles Egg" },
+            { category: "Rice & Noodles", name: "Hakka Noodles Chicken" },
+            { category: "Rice & Noodles", name: "Chilly Garlic Noodles Veg" },
+            { category: "Rice & Noodles", name: "Chilly Garlic Noodles Egg" },
+            { category: "Rice & Noodles", name: "Chilly Garlic Noodles Chicken" },
+            { category: "Rice & Noodles", name: "Singapore Noodles" },
+            { category: "Rice & Noodles", name: "Basil Fried Rice Veg" },
+            { category: "Rice & Noodles", name: "Basil Fried Rice Egg" },
+            { category: "Rice & Noodles", name: "Basil Fried Rice Chicken" },
+            { category: "Rice & Noodles", name: "Schezwan Fried Rice Veg" },
+            { category: "Rice & Noodles", name: "Schezwan Fried Rice Egg" },
+            { category: "Rice & Noodles", name: "Schezwan Fried Rice Chicken" },
+
+            { category: "Coffee & Cafe", name: "Classic Espresso Shot" },
+            { category: "Coffee & Cafe", name: "Velvety Cappuccino" },
+            { category: "Coffee & Cafe", name: "Caffe Latte Art" },
+            { category: "Coffee & Cafe", name: "Gourmet Cold Coffee Premium" },
+            { category: "Desserts", name: "Molten Lava Eruption Cake" },
+            { category: "Desserts", name: "Artisanal Sizzling Brownie" },
+            { category: "Mocktails & Shakes", name: "Tropical Mojito Premium" },
+            { category: "Mocktails & Shakes", name: "Premium Velvet Oreo Shake" }
+        ];
+
+        const GALLERY_DATA = [
+            { tag: "ambience", img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80", title: "Luxury Main Hall" },
+            { tag: "food", img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80", title: "Premium Sizzlers" },
+            { tag: "ambience", img: "https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&w=500&q=80", title: "Rooftop Horizon" },
+            { tag: "cafe", img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=80", title: "Artisanal Extract" },
+            { tag: "events", img: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=500&q=80", title: "Birthday Jubilee" },
+            { tag: "food", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80", title: "Artisanal Pizza Alle" },
+            { tag: "desserts", img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80", title: "Molten Chocolate" },
+            { tag: "ambience", img: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=500&q=80", title: "Night Ambience" }
+        ];
+
+        const BASE_DEMO_REVIEWS = [
+            { id: 1, name: "Shreyanshi Saxena", email: "shreyanshi@example.com", rating: 5, comment: "It was a nice experience at Traffic Jam. The food is really good. Service is fine. Perfect attraction for rooftop cafe experience. Drinks are available. A good place for a birthday celebration or even a cute date. Ambience is superb.", date: "2026-03-12" },
+            { id: 2, name: "Pranav Mishra", email: "pranav@example.com", rating: 5, comment: "Stunning European preparation layers. The Khao Suey Veg was clean and high fidelity. Best rooftop view grid in Moradabad.", date: "2026-04-01" },
+            { id: 3, name: "Riya Kapoor", email: "riya@example.com", rating: 4, comment: "Excellent artisan coffee latte art. The speed of the service was impressive given the massive crowd capacity. Will visit for birthdays.", date: "2026-04-10" },
+            { id: 4, name: "Ananya Rastogi", email: "ananya@example.com", rating: 5, comment: "Amazing evening ambience. The live music array was phenomenal. Perfect structure for romantic dates.", date: "2026-04-15" }
+        ];
+
+        let visibleReviewsCount = 3;
+        let selectedFormStars = 5;
+
+        // --- 2. THEME & HEADER SYSTEM ENGINE ---
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const icon = document.getElementById('theme-icon');
+            if (document.body.classList.contains('light-mode')) {
+                icon.className = 'fa-solid fa-sun';
+            } else {
+                icon.className = 'fa-solid fa-moon';
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            const toTop = document.getElementById('btn-back-to-top');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+                toTop.style.display = 'flex';
+            } else {
+                header.classList.remove('scrolled');
+                toTop.style.display = 'none';
+            }
+        });
+
+        function toggleMobileMenu() {
+            document.getElementById('nav-links').classList.toggle('mobile-active');
+            const icon = document.getElementById('menu-icon');
+            icon.className = icon.className === 'fa-solid fa-bars' ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- 3. CORE ROUTING ARCHITECTURE ---
+        function navigateTo(pageId) {
+            // Deactivate all routes
+            document.querySelectorAll('.app-page').forEach(page => page.classList.remove('active-page'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+
+            // Activate specific route nodes
+            const targetedPage = document.getElementById(`page-${pageId}`);
+            if(targetedPage) targetedPage.classList.add('active-page');
+            
+            const targetedNavLink = document.getElementById(`nav-${pageId}`);
+            if(targetedNavLink) targetedNavLink.classList.add('active');
+
+            // Close responsive drawer frames
+            document.getElementById('nav-links').classList.remove('mobile-active');
+            document.getElementById('menu-icon').className = 'fa-solid fa-bars';
+
+            window.scrollTo(0, 0);
+
+            // Conditional Module Render Triggers
+            if (pageId === 'menu') renderMenu();
+            if (pageId === 'gallery') renderGallery();
+            if (pageId === 'reviews') renderReviews();
+        }
+
+        // --- 4. DATA ENGINE REPLICATORS (LOCAL STORAGE) ---
+        function getLocalStorageArray(key, fallback) {
+            const raw = localStorage.getItem(key);
+            if (!raw) {
+                localStorage.setItem(key, JSON.stringify(fallback));
+                return fallback;
+            }
+            return JSON.parse(raw);
+        }
+
+        function saveToLocalStorageArray(key, payload) {
+            const current = getLocalStorageArray(key, []);
+            current.unshift(payload); // Ensure chronological stack ordering
+            localStorage.setItem(key, JSON.stringify(current));
+        }
+
+        // --- 5. COMPONENT ELEMENT RENDERING MACHINES ---
+        
+        // Menu Generator
+        let activeMenuCategory = "all";
+        function renderMenu() {
+            const categoryRow = document.getElementById('menu-categories-container');
+            const itemsGrid = document.getElementById('menu-items-grid');
+            const favorites = getLocalStorageArray('menu_favorites', []);
+
+            // Dynamic unique category scanner
+            const categories = ["all", ...new Set(MENU_DATA.map(item => item.category))];
+            categoryRow.innerHTML = categories.map(cat => `
+                <button class="filter-btn ${activeMenuCategory === cat ? 'active' : ''}" onclick="setMenuCategory('${cat}')">${cat}</button>
+            `).join('');
+
+            const searchKey = document.getElementById('menu-search-input').value.toLowerCase();
+
+            const filteredData = MENU_DATA.filter(dish => {
+                const matchesCategory = (activeMenuCategory === "all" || dish.category === activeMenuCategory);
+                const matchesSearch = dish.name.toLowerCase().includes(searchKey);
+                return matchesCategory && matchesSearch;
+            });
+
+            if(filteredData.length === 0) {
+                itemsGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">No luxury items match criteria.</div>`;
+                return;
+            }
+
+            itemsGrid.innerHTML = filteredData.map(dish => {
+                const isFav = favorites.includes(dish.name);
+                return `
+                    <div class="menu-item-card">
+                        <div class="menu-item-info">
+                            <h4>${dish.name}</h4>
+                            <span>${dish.category}</span>
+                        </div>
+                        <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite('${dish.name}')" aria-label="Favorite Dish Tag">
+                            <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setMenuCategory(cat) { activeMenuCategory = cat; renderMenu(); }
+        function handleMenuSearch() { renderMenu(); }
+        
+        function toggleFavorite(name) {
+            let favs = getLocalStorageArray('menu_favorites', []);
+            if(favs.includes(name)) {
+                favs = favs.filter(i => i !== name);
+            } else {
+                favs.push(name);
+            }
+            localStorage.setItem('menu_favorites', JSON.stringify(favs));
+            renderMenu();
+            showPopupNotification("Matrix Modified", "Favorite dish registration synchronized successfully.");
+        }
+
+        // Gallery Dynamic Portfolio Generator
+        let activeGalleryFilter = "all";
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid-element');
+            const filtered = GALLERY_DATA.filter(item => activeGalleryFilter === "all" || item.tag === activeGalleryFilter);
+            
+            grid.innerHTML = filtered.map(item => `
+                <div class="gallery-item">
+                    <img src="${item.img}" alt="${item.title}" loading="lazy">
+                    <div class="gallery-overlay">${item.title}</div>
+                </div>
+            `).join('');
+        }
+
+        function filterGallery(tag) {
+            activeGalleryFilter = tag;
+            const buttons = document.querySelectorAll('.gallery-filters .filter-btn');
+            buttons.forEach(btn => {
+                if(btn.getAttribute('onclick').includes(`'${tag}'`)) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            renderGallery();
+        }
+
+        // Reviews Component Architecture
+        function renderReviews() {
+            const feed = document.getElementById('reviews-feed-container');
+            const userAdded = getLocalStorageArray('client_reviews', []);
+            const aggregate = [...userAdded, ...BASE_DEMO_REVIEWS];
+
+            // UI Elements Matrix Inputs Selection
+            const filterStar = document.getElementById('review-star-filter').value;
+            const sortOrder = document.getElementById('review-sort-order').value;
+
+            // Mathematical calculation of review architecture bounds
+            const analyticalTotals = aggregate.length;
+            const calculationSum = aggregate.reduce((acc, current) => acc + current.rating, 0);
+            const verifiedMean = analyticalTotals > 0 ? (calculationSum / analyticalTotals).toFixed(1) : "0.0";
+
+            document.getElementById('avg-rating-value').innerText = verifiedMean;
+            document.getElementById('total-reviews-count-label').innerText = `Based on ${analyticalTotals} secure customer appraisals. (Includes Sample/Demo data).`;
+
+            // Statistics Progress Bar Filler Execution
+            [1, 2, 3, 4, 5].forEach(star => {
+                const subsetCount = aggregate.filter(r => r.rating === star).length;
+                const dynamicPercentage = analyticalTotals > 0 ? (subsetCount / analyticalTotals) * 100 : 0;
+                document.getElementById(`bar-${star}`).style.width = `${dynamicPercentage}%`;
+            });
+
+            // Filter Algorithms Execution
+            let operationalStack = aggregate.filter(r => filterStar === "all" || r.rating === parseInt(filterStar));
+
+            // Sorting Algorithms Execution
+            if (sortOrder === "highest") {
+                operationalStack.sort((a,b) => b.rating - a.rating);
+            } else {
+                operationalStack.sort((a,b) => new Date(b.date) - new Date(a.date));
+            }
+
+            // Slice boundaries mapping for pagination mechanism
+            const targetSlice = operationalStack.slice(0, visibleReviewsCount);
+            
+            if(targetSlice.length === 0) {
+                feed.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px;">No appraising elements exist within parameters.</p>`;
+                document.getElementById('load-more-wrapper').style.display = 'none';
+                return;
+            }
+
+            feed.innerHTML = targetSlice.map(rev => `
+                <div class="review-card glass-card">
+                    <div class="review-header">
+                        <div class="review-user">
+                            <h5>${rev.name}</h5>
+                            <span>Verified Experience &bull; ${rev.date}</span>
+                        </div>
+                        <div class="stars-display">
+                            ${Array(rev.rating).fill('<i class="fa-solid fa-star"></i>').join('')}
+                            ${Array(5 - rev.rating).fill('<i class="fa-regular fa-star"></i>').join('')}
+                        </div>
+                    </div>
+                    <p class="review-body">${rev.comment}</p>
+                </div>
+            `).join('');
+
+            // Toggle visibility logic of load subsequent data button
+            document.getElementById('load-more-wrapper').style.display = (operationalStack.length > visibleReviewsCount) ? 'block' : 'none';
+        }
+
+        function loadMoreReviews() {
+            visibleReviewsCount += 3;
+            renderReviews();
+        }
+
+        // Review Form Star Core Click Configurer
+        document.querySelectorAll('#stars-input-row i').forEach(item => {
+            item.addEventListener('click', (e) => {
+                const value = parseInt(e.target.getAttribute('data-value'));
+                selectedFormStars = value;
+                document.querySelectorAll('#stars-input-row i').forEach(star => {
+                    const targetStarValue = parseInt(star.getAttribute('data-value'));
+                    if (targetStarValue <= value) star.classList.add('active');
+                    else star.classList.remove('active');
+                });
+            });
+        });
+
+        // --- 6. EVENT ACTION TRANSACTION HANDLERS ---
+        function handleReviewSubmit(e) {
+            e.preventDefault();
+            const payload = {
+                id: Date.now(),
+                name: document.getElementById('rev-name').value,
+                email: document.getElementById('rev-email').value,
+                rating: selectedFormStars,
+                comment: document.getElementById('rev-comment').value,
+                date: new Date().toISOString().split('T')[0]
+            };
+
+            saveToLocalStorageArray('client_reviews', payload);
+            document.getElementById('review-submission-form').reset();
+            
+            // Reset stars display
+            selectedFormStars = 5;
+            document.querySelectorAll('#stars-input-row i').forEach(star => star.classList.add('active'));
+
+            renderReviews();
+            showPopupNotification("Appraisal Synchronized", "Thank you! Your critical evaluation data packet has locked successfully into our localized ledger framework.");
+        }
+
+        function handleReservationSubmit(e) {
+            e.preventDefault();
+            const payload = {
+                id: Date.now(),
+                name: document.getElementById('res-name').value,
+                phone: document.getElementById('res-phone').value,
+                email: document.getElementById('res-email').value,
+                guests: document.getElementById('res-guests').value,
+                date: document.getElementById('res-date').value,
+                time: document.getElementById('res-time').value,
+                request: document.getElementById('res-request').value
+            };
+
+            saveToLocalStorageArray('system_reservations', payload);
+            document.getElementById('reservation-system-form').reset();
+            showPopupNotification("Vault Allocation Verified", `Salutations, ${payload.name}. Your structural allocation code is #${payload.id.toString().slice(-4)}. A confirmation prompt has simulated to target device network.`);
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const payload = {
+                id: Date.now(),
+                name: document.getElementById('con-name').value,
+                phone: document.getElementById('con-phone').value,
+                subject: document.getElementById('con-subject').value,
+                msg: document.getElementById('con-msg').value
+            };
+
+            saveToLocalStorageArray('contact_transmissions', payload);
+            document.getElementById('contact-communication-form').reset();
+            showPopupNotification("Payload Transmitted", "Secure message packet completely compiled and routed successfully to Traffic Jam Restro operations data stream.");
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const email = document.getElementById('news-email').value;
+            saveToLocalStorageArray('syndicate_newsletters', { email: email, timestamp: Date.now() });
+            document.getElementById('news-email').value = '';
+            showPopupNotification("Syndicate Registration", "Operational access credentials sent to secure mailbox.");
+        }
+
+        // --- 7. NOTIFICATION POPUP ENGINE TOOL ---
+        function showPopupNotification(title, text) {
+            const node = document.getElementById('popup-notif');
+            document.getElementById('popup-title').innerText = title;
+            document.getElementById('popup-msg').innerText = text;
+            node.classList.add('show');
+            setTimeout(() => { node.classList.remove('show'); }, 5000);
+        }
+
+        // --- 8. REAL-TIME OPERATIONS STATE COUNTER TICKERS ---
+        function liveStatusChronographEngine() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            const meridian = hours >= 12 ? 'PM' : 'AM';
+            
+            hours = hours % 12;
+            hours = hours ? hours : 12; // structural mapping of zero bounds to twelve
+            minutes = minutes < 10 ? '0'+minutes : minutes;
+            
+            const compiledTimeText = `${hours}:${minutes} ${meridian}`;
+            document.getElementById('current-time-display').innerText = compiledTimeText;
+
+            // Absolute execution of restaurant bounds mapping: 11:00 AM to 11:30 PM (23.5 raw values)
+            const absoluteRawMinutes = (now.getHours() * 60) + now.getMinutes();
+            const openBoundLower = 11 * 60; // 660 mins
+            const openBoundUpper = (23 * 60) + 30; // 1410 mins
+
+            const badgeNode = document.getElementById('status-badge');
+            const labelNode = document.getElementById('status-text');
+
+            if(absoluteRawMinutes >= openBoundLower && absoluteRawMinutes <= openBoundUpper) {
+                labelNode.innerText = "Open Now";
+                badgeNode.style.background = "rgba(46, 204, 113, 0.15)";
+                badgeNode.style.color = "#2ecc71";
+            } else {
+                labelNode.innerText = "Closed (Resting Kitchen)";
+                badgeNode.style.background = "rgba(231, 76, 60, 0.15)";
+                badgeNode.style.color = "#e74c3c";
+            }
+        }
+
+        function runStatisticalCountersAnimation() {
+            // Read active local logs sizes to scale metric targets dynamically
+            const existingRes = getLocalStorageArray('system_reservations', []).length;
+            const existingRev = [...getLocalStorageArray('client_reviews', []), ...BASE_DEMO_REVIEWS].length;
+
+            const limitsMatrix = {
+                'stat-guests': 14200,
+                'stat-dishes': 118,
+                'stat-res': 850 + existingRes,
+                'stat-rev': 450 + existingRev
+            };
+
+            Object.keys(limitsMatrix).forEach(id => {
+                const element = document.getElementById(id);
+                if (!element) return;
+                let currentIterationValue = 0;
+                const architecturalCeiling = limitsMatrix[id];
+                const incrementValue = Math.ceil(architecturalCeiling / 60);
+
+                const timer = setInterval(() => {
+                    currentIterationValue += incrementValue;
+                    if(currentIterationValue >= architecturalCeiling) {
+                        element.innerText = architecturalCeiling.toLocaleString() + "+";
+                        clearInterval(timer);
+                    } else {
+                        element.innerText = currentIterationValue.toLocaleString();
+                    }
+                }, 20);
+            });
+        }
+
+        // Accordion Component Expand System
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const chevron = element.querySelector('i');
+            if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+                answer.style.maxHeight = '0px';
+                answer.style.padding = '0 20px';
+                chevron.className = 'fa-solid fa-chevron-down';
+            } else {
+                answer.style.maxHeight = answer.scrollHeight + 40 + 'px';
+                answer.style.padding = '20px';
+                chevron.className = 'fa-solid fa-chevron-up';
+            }
+        }
+
+        // --- 9. LIFECYCLE DOM COMPILATION BOOTSTRAPPING ENGINE ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // Chronograph sequence activation
+            liveStatusChronographEngine();
+            setInterval(liveStatusChronographEngine, 30000);
+
+            // Kill loading state animation sequence
+            setTimeout(() => {
+                const targetLoaderNode = document.getElementById('loader');
+                targetLoaderNode.style.opacity = '0';
+                targetLoaderNode.style.visibility = 'hidden';
+                runStatisticalCountersAnimation();
+            }, 800);
+        });
+    </script>
+</body>
+</html>
